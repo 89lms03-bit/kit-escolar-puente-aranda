@@ -7,6 +7,11 @@
 <meta name="description" content="Inscriba a sus hijos para el kit escolar. César Alarcón apoya a los niños de Puente Aranda en su regreso a clases.">
 <meta property="og:title" content="Kit escolar para los niños de Puente Aranda">
 <meta property="og:description" content="César Alarcón apoya a los niños en su regreso a clases. Inscríbalos aquí, es gratis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://89lms03-bit.github.io/kit-escolar-puente-aranda/">
+<meta property="og:image" content="https://89lms03-bit.github.io/kit-escolar-puente-aranda/compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#CDB8EC">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,11 +36,13 @@ button{cursor:pointer}
 /* Portada */
 .pagina{max-width:1140px;margin:0 auto;display:grid;gap:22px;padding:22px 0 0}
 .portada{padding:0 20px;display:flex;flex-direction:column;gap:16px}
-.firma{display:flex;flex-direction:column;line-height:1.2}
+.firma{display:flex;align-items:center;gap:14px;line-height:1.25}
+.firma img{flex:none;width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover}
+.firma b,.firma span{display:block}
 .firma b{font-size:21px;font-weight:800}
 .firma span{font-size:16px}
 .portada h1{color:#4A1A8C;font-size:clamp(34px,9.4vw,58px);letter-spacing:-.02em}
-.portada a{color:var(--tinta);font-weight:700}
+.portada a:not(.btn){color:var(--tinta);font-weight:700}
 .ig{display:flex;align-items:center;gap:14px;background:var(--tinta);color:#fff!important;border-radius:14px;padding:14px 16px;text-decoration:none!important;font-weight:400!important;max-width:36em}
 .ig i{flex:none;width:46px;height:46px;background:#fff;-webkit-mask:var(--ig) center/contain no-repeat;mask:var(--ig) center/contain no-repeat}
 .ig span{flex:1;font-size:15px;line-height:1.25}
@@ -43,6 +50,12 @@ button{cursor:pointer}
 .ig em{font-style:normal;font-weight:700;background:var(--lila);color:var(--tinta);border-radius:8px;padding:10px 14px}
 .ig:hover em{background:#fff}
 @media(max-width:480px){.ig{flex-wrap:wrap}.ig em{flex-basis:100%;text-align:center}}
+.datos{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:36em}
+.datos li{border-top:2px solid #4A1A8C;padding-top:8px;font-size:16px;line-height:1.35}
+.datos b{display:block;font-size:19px;color:#4A1A8C}
+#ig-pie{margin-top:34px}
+#ig-pie .ig{max-width:none}
+@media(max-width:899px){svg.cuaderno{width:62%;margin:-4px auto 0}}
 .solo{background:#fff;border-left:6px solid var(--morado);padding:12px 14px;font-weight:500;max-width:36em}
 .portada .bajada{font-size:19px;max-width:32em}
 .cuaderno{width:min(100%,400px);display:block;height:auto;margin:0 auto}
@@ -139,13 +152,11 @@ footer a{color:var(--tinta);padding:6px 0}
 
 <main id="vista-form" class="pagina">
   <section class="portada">
-    <div class="firma"><b>César Alarcón Roa</b><span>Trabaja por la comunidad de Puente Aranda</span></div>
+    <div class="firma"><img src="cesar.jpg" width="112" height="112" alt="César Alarcón Roa"><div><b>César Alarcón Roa</b><span>Trabaja por la comunidad de Puente Aranda</span></div></div>
     <h1>Inscriba a sus hijos para el kit escolar</h1>
-    <p class="bajada">César Alarcón apoya a los niños de Puente Aranda en su regreso a clases. La inscripción es gratis y toma unos tres minutos.</p>
-    <p class="solo">Solo para familias que viven en la localidad de Puente Aranda. Para recoger el kit, quien hace la inscripción debe ir con su cédula y un recibo de servicio público de su vivienda.</p>
-    <p>Hay 100 kits, por orden de inscripción, máximo dos por familia. Se entregan el sábado 6 de febrero de 2027.</p>
-    <a class="ig" href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Siga a César en Instagram<b>@_cesaralarcon75</b></span><em>Seguir</em></a>
-    <p><span data-lugar>Allí saldrá la primicia del lugar y la hora, una semana antes de la entrega. También los pondremos en esta misma página.</span> Sígalo para no perderse las demás actividades que vamos a desarrollar.</p>
+    <p class="bajada">César Alarcón apoya a los niños de Puente Aranda en su regreso a clases.</p>
+    <a class="btn ancho" id="empezar" href="#formulario">Inscribir a mis hijos</a>
+    <ul class="datos"><li><b>Gratis</b>100 kits, máximo dos por familia</li><li><b>6 de febrero</b><span data-lugar>Lugar por anunciar</span></li><li><b>Solo Puente Aranda</b>Se recoge con cédula y recibo de servicio público</li></ul>
     <svg class="cuaderno" viewBox="0 0 400 270" role="img" aria-label="Cuaderno con una marquilla que lleva el nombre del niño">
       <g transform="rotate(-4 200 140)">
         <rect x="62" y="30" width="290" height="212" rx="10" fill="#fff"/><path d="M96 62H352M96 86H352M96 110H352M96 134H352M96 158H352M96 182H352M96 206H352M96 230H352" stroke="#B9A3DB" stroke-width="1.5"/>
@@ -167,7 +178,7 @@ footer a{color:var(--tinta);padding:6px 0}
     </svg>
   </section>
 
-  <section class="hoja" aria-label="Formulario de inscripción">
+  <section class="hoja" id="formulario" aria-label="Formulario de inscripción">
     <ol class="pasos" id="pasos"><li>Usted</li><li>Los niños</li><li>Permisos</li></ol>
     <form id="form" novalidate>
       <div class="paso" data-paso="0">
@@ -230,6 +241,7 @@ footer a{color:var(--tinta);padding:6px 0}
       </div>
       <p id="contacto-ok" role="status" tabindex="-1" hidden></p>
     </div>
+    <div id="ig-pie"><a class="ig" href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Siga a César en Instagram<b>@_cesaralarcon75</b></span><em>Seguir</em></a></div>
   </section>
 </main>
 
@@ -502,6 +514,10 @@ $("c-si").onclick=async()=>{ $("c-si").disabled=true;
   try{ await mandar({accion:"contacto",ficha,version:CONFIG.version}); finContacto("Listo. Puede salir cuando quiera respondiendo SALIR a cualquier mensaje."); }
   catch(x){ $("e-contacto").textContent="No se pudo guardar su respuesta. Intente otra vez; su kit ya está inscrito."; }
   $("c-si").disabled=false; };
+
+$("empezar").onclick=e=>{ e.preventDefault(); document.querySelector(".hoja").scrollIntoView(); if(!$("form").hidden) $("nombres").focus({preventScroll:true}); };
+if(ANTES){ $("empezar").textContent="Abre el sábado 9 de enero"; $("ig-pie").hidden=true; }
+new MutationObserver(()=>{ if(!$("gracias").hidden||!$("cerrado").hidden){ $("ig-pie").hidden=true; $("empezar").hidden=true; } }).observe($("form"),{attributes:true});
 
 // ---- vistas: formulario, #politica, #aviso ----
 function vista(){ const h=location.hash.slice(1), v=["politica","aviso"].includes(h)?h:"form";
