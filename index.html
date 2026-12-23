@@ -36,6 +36,7 @@ button{cursor:pointer}
 .firma span{font-size:16px}
 .portada h1{color:#4A1A8C;font-size:clamp(34px,9.4vw,58px);letter-spacing:-.02em}
 .portada a{color:var(--tinta);font-weight:700}
+.solo{background:#fff;border-left:6px solid var(--morado);padding:12px 14px;font-weight:500;max-width:36em}
 .portada .bajada{font-size:19px;max-width:32em}
 .cuaderno{width:min(100%,400px);display:block;height:auto;margin:0 auto}
 
@@ -90,6 +91,9 @@ input:focus,select:focus{border-color:var(--morado)}
 
 /* Gracias */
 .gracias{display:grid;gap:18px}
+.llevar{background:#fff;border:3px solid var(--morado);border-radius:14px;padding:16px}
+.llevar ul{margin:8px 0;padding-left:20px}
+.llevar li{margin-bottom:6px}
 .gracias>p{background:var(--hoja)}
 .radicado{border:3px dashed var(--ok);border-radius:10px;padding:16px;background:#fff;text-align:center}
 .radicado b{display:block;font-size:34px;letter-spacing:.04em}
@@ -131,6 +135,7 @@ footer a{color:var(--tinta);padding:6px 0}
     <div class="firma"><b>César Alarcón Roa</b><span>Trabaja por la comunidad de Puente Aranda</span></div>
     <h1>Inscriba a sus hijos para el kit escolar</h1>
     <p class="bajada">César Alarcón apoya a los niños de Puente Aranda en su regreso a clases. La inscripción es gratis y toma unos tres minutos.</p>
+    <p class="solo">Solo para familias que viven en la localidad de Puente Aranda. Para recoger el kit, quien hace la inscripción debe ir con su cédula y un recibo de servicio público de su vivienda.</p>
     <p>Hay 100 kits, por orden de inscripción, máximo dos por familia. Se entregan el sábado 6 de febrero de 2027.</p>
     <p><span data-lugar>La primicia del lugar y la hora saldrá una semana antes en Instagram, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, y también la pondremos en esta misma página.</span> Siga a César para no perderse las demás actividades que vamos a desarrollar.</p>
     <svg class="cuaderno" viewBox="0 0 400 270" role="img" aria-label="Cuaderno con una marquilla que lleva el nombre del niño">
@@ -159,13 +164,13 @@ footer a{color:var(--tinta);padding:6px 0}
     <form id="form" novalidate>
       <div class="paso" data-paso="0">
         <h2 tabindex="-1">Datos de la mamá, el papá o el acudiente</h2>
-        <p class="intro">Debe llenarlo quien tenga la representación legal de los niños.</p>
+        <p class="intro">Debe llenarlo quien tenga la representación legal de los niños y vaya a recoger el kit.</p>
         <div class="campos">
-          <div class="campo"><label for="nombres">Nombres</label><input type="text" id="nombres" autocomplete="given-name" maxlength="60"><p class="error" id="e-nombres"></p></div>
+          <div class="campo"><label for="nombres">Nombres</label><p class="ayuda">Como aparecen en su cédula.</p><input type="text" id="nombres" autocomplete="given-name" maxlength="60"><p class="error" id="e-nombres"></p></div>
           <div class="campo"><label for="apellidos">Apellidos</label><input type="text" id="apellidos" autocomplete="family-name" maxlength="60"><p class="error" id="e-apellidos"></p></div>
           <div class="campo"><label for="parentesco">¿Qué es usted de los niños?</label><select id="parentesco"><option value="">Elija una opción</option><option>Mamá</option><option>Papá</option><option>Otro representante legal</option></select><p class="error" id="e-parentesco"></p></div>
-          <div class="campo"><label for="telefono">Celular</label><p class="ayuda">Con él confirmamos quién recoge el kit y le avisamos si hay algún cambio.</p><input type="tel" id="telefono" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="300 123 4567"><p class="error" id="e-telefono"></p></div>
-          <div class="campo"><label for="barrio">Barrio de Puente Aranda</label><select id="barrio"><option value="">Elija su barrio</option></select><p class="error" id="e-barrio"></p></div>
+          <div class="campo"><label for="telefono">Celular</label><p class="ayuda">Le avisamos si hay algún cambio en la entrega.</p><input type="tel" id="telefono" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="300 123 4567"><p class="error" id="e-telefono"></p></div>
+          <div class="campo"><label for="barrio">Barrio donde vive, en Puente Aranda</label><p class="ayuda">Debe coincidir con la dirección del recibo que lleve a la entrega.</p><select id="barrio"><option value="">Elija su barrio</option></select><p class="error" id="e-barrio"></p></div>
           <div class="campo" id="c-otro" hidden><label for="otro">¿Cómo se llama su barrio?</label><p class="ayuda">Debe quedar en la localidad de Puente Aranda.</p><input type="text" id="otro" maxlength="60"><p class="error" id="e-otro"></p></div>
         </div>
         <label class="trampa" aria-hidden="true">Deje vacío <input type="text" id="web" tabindex="-1" autocomplete="off"></label>
@@ -191,7 +196,7 @@ footer a{color:var(--tinta);padding:6px 0}
 
     <div class="gracias" id="pronto" hidden>
       <h2>Las inscripciones abren el sábado 9 de enero</h2>
-      <p>Guarde este enlace y vuelva ese día. Tenga a la mano los nombres, los apellidos y la edad de sus hijos, máximo dos por familia.</p>
+      <p>Guarde este enlace y vuelva ese día. Es solo para familias que viven en Puente Aranda, máximo dos hijos por familia.</p>
       <p>Mientras tanto, siga a César en Instagram, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, para enterarse de primero.</p>
     </div>
     <div class="gracias" id="cerrado" hidden>
@@ -202,9 +207,10 @@ footer a{color:var(--tinta);padding:6px 0}
       <h2 tabindex="-1">La inscripción quedó registrada</h2>
       <div class="radicado">Su número de inscripción<b id="radicado"></b>Tómele una foto a esta pantalla.</div>
       <p id="entrega"></p>
+      <div class="llevar"><h3>Para recoger el kit</h3><ul><li>Debe ir usted, la persona que hizo esta inscripción.</li><li>Lleve su cédula original.</li><li>Lleve un recibo reciente de agua, luz, gas u otro servicio público de su vivienda. Puede estar a nombre de otra persona, pero la dirección debe quedar en Puente Aranda.</li><li>Tenga a la mano su número de inscripción.</li></ul><p>Solo miramos los documentos. No les tomamos foto ni los guardamos.</p></div>
       <p><span data-lugar>La primicia del lugar y la hora saldrá una semana antes en el Instagram de César, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, y también la pondremos en esta misma página.</span> Sígalo para no perderse las demás actividades que vamos a desarrollar.</p>
       <p>Gracias por confiar en este trabajo por los niños del barrio. Un abrazo, <strong>César Alarcón Roa</strong>.</p>
-      <a class="btn linea" id="compartir" target="_blank" rel="noopener">Contarle a otra familia por WhatsApp</a>
+      <a class="btn linea" id="compartir" target="_blank" rel="noopener">Contarle a otra familia de Puente Aranda</a>
       <div class="contacto" id="contacto">
         <h3>¿Quiere saber qué más hace César en la localidad?</h3>
         <p id="txt-contacto"></p>
@@ -240,6 +246,7 @@ footer a{color:var(--tinta);padding:6px 0}
 <div class="tabla"><table>
 <tr><th>Datos</th><th>Finalidad</th><th>¿Es obligatorio?</th></tr>
 <tr><td>Del adulto: nombres, apellidos, relación con el niño, celular y barrio</td><td>Inscribir a los niños, confirmar que viven en la localidad, avisar sobre la entrega, verificar quién recoge el kit y evitar inscripciones repetidas</td><td>Sí, para recibir el kit</td></tr>
+<tr><td>Del adulto: cédula y recibo de servicio público, que solo se muestran en la entrega</td><td>Confirmar que recoge el kit quien hizo la inscripción y que vive en la localidad. No se copian ni se guardan</td><td>Sí, para recibir el kit</td></tr>
 <tr><td>De los niños: nombres, apellidos y edad</td><td>Confirmar el parentesco, evitar inscripciones repetidas, preparar el kit y entregarlo</td><td>Sí, para recibir el kit</td></tr>
 <tr><td>De los niños: género</td><td>Estadística general, sin nombres, sobre los niños atendidos</td><td>No</td></tr>
 <tr><td>Del adulto: nombre, celular y barrio</td><td>Enviar información sobre las actividades comunitarias y el proyecto político de César Alarcón Roa, incluida su aspiración a edil</td><td>No. Se pregunta aparte, después de terminar la inscripción</td></tr>
@@ -248,7 +255,7 @@ footer a{color:var(--tinta);padding:6px 0}
 <h2>4. Lo que no hacemos</h2>
 <ul>
 <li>No condicionamos el kit a votar, apoyar a alguien, asistir a reuniones ni recibir mensajes.</li>
-<li>No pedimos la cédula.</li>
+<li>No guardamos el número, la foto ni la copia de la cédula o del recibo. Solo los miramos el día de la entrega.</li>
 <li>No usamos los datos de los niños con fines políticos o electorales.</li>
 <li>No consultamos puestos de votación ni armamos perfiles de opinión política.</li>
 <li>No vendemos ni alquilamos datos.</li>
@@ -281,7 +288,7 @@ footer a{color:var(--tinta);padding:6px 0}
 </ul>
 
 <h2>9. Cómo ejercerlos</h2>
-<p>Escriba a <span data-c="correo"></span> con su nombre, su número de inscripción si lo tiene y lo que necesita. No hace falta enviar la cédula. Para dejar de recibir mensajes basta con responder SALIR.</p>
+<p>Escriba a <span data-c="correo"></span> con su nombre, su número de inscripción si lo tiene y lo que necesita. No envíe fotos de la cédula ni del recibo. Para dejar de recibir mensajes basta con responder SALIR.</p>
 <ul>
 <li><strong>Consultas:</strong> respondemos en máximo 10 días hábiles. Si no alcanzamos, le avisamos el motivo y respondemos en los 5 días hábiles siguientes.</li>
 <li><strong>Reclamos</strong> (corregir, borrar, retirar la autorización): respondemos en máximo 15 días hábiles, que se pueden extender 8 más con aviso previo. Si falta información, se la pedimos en los 5 días siguientes. Si pasan dos meses sin respuesta suya, entendemos que desistió.</li>
@@ -306,7 +313,7 @@ footer a{color:var(--tinta);padding:6px 0}
 <a class="volver" href="#">Volver a la inscripción</a>
 <h1>Aviso de privacidad</h1>
 <p><strong><span data-c="responsable"></span></strong>, con domicilio en <span data-c="domicilio"></span>, teléfono <span data-c="telefono"></span> y correo <span data-c="correo"></span>, es el responsable de los datos que usted entrega en la inscripción al kit escolar.</p>
-<p><strong>Para qué se usan.</strong> Para inscribir a los niños, verificar quién recoge el kit y avisarle sobre la entrega. Solo si usted acepta, en una pregunta aparte, también para enviarle información sobre las actividades comunitarias y el proyecto político de César Alarcón Roa, quien aspira a ser edil de Puente Aranda. Los datos de los niños nunca se usan con fines políticos.</p>
+<p><strong>Para qué se usan.</strong> Para inscribir a los niños, verificar quién recoge el kit y que vive en la localidad, y avisarle sobre la entrega. El día de la entrega debe mostrar su cédula y un recibo de servicio público, que no se copian ni se guardan. Solo si usted acepta, en una pregunta aparte, también para enviarle información sobre las actividades comunitarias y el proyecto político de César Alarcón Roa, quien aspira a ser edil de Puente Aranda. Los datos de los niños nunca se usan con fines políticos.</p>
 <p><strong>Datos sensibles y de niños.</strong> Responder las preguntas sobre datos sensibles, como el género de los niños o su interés político, es voluntario y no afecta el kit. Los datos de los niños los autoriza su representante legal.</p>
 <p><strong>Sus derechos.</strong> Puede conocer, actualizar, corregir y borrar los datos, pedir prueba de la autorización, saber cómo se han usado, retirar su permiso y quejarse ante la Superintendencia de Industria y Comercio.</p>
 <p><strong>Política completa.</strong> Está en <a href="#politica">esta misma página</a>, o puede pedirla al correo indicado.</p>
@@ -340,7 +347,7 @@ const BARRIOS = ["Alcalá","Alquería","Autopista Muzú","Barcelona","Bochica","
 // Si cambia un texto, suba CONFIG.version: la versión queda guardada como prueba.
 const PERMISOS = [
   {id:"datos", req:true, t:"Tratamiento de datos personales",
-   x:"Autorizo de manera previa, expresa e informada a César Alarcón Roa para usar mis datos con el fin de inscribir a los niños, verificar quién recoge el kit y avisarme sobre la entrega. Sé que se guardan en servicios de Google, que pueden estar fuera de Colombia, y que puedo conocerlos, corregirlos, borrarlos o retirar este permiso."},
+   x:"Autorizo de manera previa, expresa e informada a César Alarcón Roa para usar mis datos con el fin de inscribir a los niños, verificar quién recoge el kit y que vivo en la localidad, y avisarme sobre la entrega. En la entrega mostraré mi cédula y un recibo de servicio público, que no se copian ni se guardan. Sé que se guardan en servicios de Google, que pueden estar fuera de Colombia, y que puedo conocerlos, corregirlos, borrarlos o retirar este permiso."},
   {id:"menores", req:true, t:"Datos de niños, niñas y adolescentes",
    x:"Declaro que soy su representante legal, que escuché su opinión según su edad, y autorizo usar sus nombres, apellidos y edad únicamente para evitar inscripciones repetidas, preparar y entregar el kit escolar."},
   {id:"sensibles", req:false, t:"Datos sensibles",
@@ -472,7 +479,7 @@ $("form").addEventListener("submit",async e=>{
       ninos:[...document.querySelectorAll(".marquilla")].map(m=>{const k=m.dataset.k;return{nombres:val("n"+k),apellidos:val("a"+k),edad:+val("ed"+k),genero:sens?val("g"+k):""}}),
       permisos:Object.fromEntries(PERMISOS.map(p=>[p.id,resp(p.id)]))});
     $("radicado").textContent=j.radicado; $("entrega").textContent=(j.repetidos?.length?`${j.repetidos.join(" y ")} ya tenía inscripción, así que no se repitió. `:"")+CONFIG.entrega;
-    $("compartir").href="https://wa.me/?text="+encodeURIComponent("César Alarcón apoya a los niños de Puente Aranda en su regreso a clases. Inscriba a sus hijos para el kit escolar, es gratis: "+location.href.split("#")[0]);
+    $("compartir").href="https://wa.me/?text="+encodeURIComponent("César Alarcón apoya a los niños de Puente Aranda en su regreso a clases. Si usted vive en la localidad, inscriba a sus hijos para el kit escolar, es gratis. Es solo para familias de Puente Aranda: para recogerlo hay que llevar la cédula y un recibo de servicio público de la vivienda. "+location.origin+location.pathname);
     $("form").hidden=true; $("pasos").hidden=true; $("gracias").hidden=false;
     document.querySelector(".hoja").scrollIntoView(); document.querySelector("#gracias h2").focus({preventScroll:true});
   }catch(x){ if(x.motivo==="cerrado") cerrar(); $("e-envio").textContent=MOTIVOS[x.motivo]||"No se pudo enviar. Revise su conexión y toque Inscribir otra vez: sus respuestas siguen aquí."; }
