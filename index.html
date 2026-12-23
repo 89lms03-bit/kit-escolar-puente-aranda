@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--fondo:#CDB8EC;--tinta:#17101F;--morado:#6425B8;--lila:#D9C6F5;--rojo:#B3152E;--cuadro:#ECE4F8;--hoja:#fff;--suave:#5A4E6B;--ok:#137A4B}
+:root{--ig:url("data:image/svg+xml,%3Csvg role=%22img%22 viewBox=%220 0 24 24%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Ctitle%3EInstagram%3C/title%3E%3Cpath d=%22M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077%22/%3E%3C/svg%3E");color-scheme:light;--fondo:#CDB8EC;--tinta:#17101F;--morado:#6425B8;--lila:#D9C6F5;--rojo:#B3152E;--cuadro:#ECE4F8;--hoja:#fff;--suave:#5A4E6B;--ok:#137A4B}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.5 Rubik,system-ui,sans-serif}
@@ -36,6 +36,13 @@ button{cursor:pointer}
 .firma span{font-size:16px}
 .portada h1{color:#4A1A8C;font-size:clamp(34px,9.4vw,58px);letter-spacing:-.02em}
 .portada a{color:var(--tinta);font-weight:700}
+.ig{display:flex;align-items:center;gap:14px;background:var(--tinta);color:#fff!important;border-radius:14px;padding:14px 16px;text-decoration:none!important;font-weight:400!important;max-width:36em}
+.ig i{flex:none;width:46px;height:46px;background:#fff;-webkit-mask:var(--ig) center/contain no-repeat;mask:var(--ig) center/contain no-repeat}
+.ig span{flex:1;font-size:15px;line-height:1.25}
+.ig b{display:block;font-size:clamp(18px,5.4vw,25px);font-weight:800;overflow-wrap:anywhere}
+.ig em{font-style:normal;font-weight:700;background:var(--lila);color:var(--tinta);border-radius:8px;padding:10px 14px}
+.ig:hover em{background:#fff}
+@media(max-width:480px){.ig{flex-wrap:wrap}.ig em{flex-basis:100%;text-align:center}}
 .solo{background:#fff;border-left:6px solid var(--morado);padding:12px 14px;font-weight:500;max-width:36em}
 .portada .bajada{font-size:19px;max-width:32em}
 .cuaderno{width:min(100%,400px);display:block;height:auto;margin:0 auto}
@@ -137,7 +144,8 @@ footer a{color:var(--tinta);padding:6px 0}
     <p class="bajada">César Alarcón apoya a los niños de Puente Aranda en su regreso a clases. La inscripción es gratis y toma unos tres minutos.</p>
     <p class="solo">Solo para familias que viven en la localidad de Puente Aranda. Para recoger el kit, quien hace la inscripción debe ir con su cédula y un recibo de servicio público de su vivienda.</p>
     <p>Hay 100 kits, por orden de inscripción, máximo dos por familia. Se entregan el sábado 6 de febrero de 2027.</p>
-    <p><span data-lugar>La primicia del lugar y la hora saldrá una semana antes en Instagram, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, y también la pondremos en esta misma página.</span> Siga a César para no perderse las demás actividades que vamos a desarrollar.</p>
+    <a class="ig" href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Siga a César en Instagram<b>@_cesaralarcon75</b></span><em>Seguir</em></a>
+    <p><span data-lugar>Allí saldrá la primicia del lugar y la hora, una semana antes de la entrega. También los pondremos en esta misma página.</span> Sígalo para no perderse las demás actividades que vamos a desarrollar.</p>
     <svg class="cuaderno" viewBox="0 0 400 270" role="img" aria-label="Cuaderno con una marquilla que lleva el nombre del niño">
       <g transform="rotate(-4 200 140)">
         <rect x="62" y="30" width="290" height="212" rx="10" fill="#fff"/><path d="M96 62H352M96 86H352M96 110H352M96 134H352M96 158H352M96 182H352M96 206H352M96 230H352" stroke="#B9A3DB" stroke-width="1.5"/>
@@ -197,18 +205,21 @@ footer a{color:var(--tinta);padding:6px 0}
     <div class="gracias" id="pronto" hidden>
       <h2>Las inscripciones abren el sábado 9 de enero</h2>
       <p>Guarde este enlace y vuelva ese día. Es solo para familias que viven en Puente Aranda, máximo dos hijos por familia.</p>
-      <p>Mientras tanto, siga a César en Instagram, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, para enterarse de primero.</p>
+      <p>Mientras tanto, siga a César para enterarse de primero.</p>
+      <a class="ig" href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Siga a César en Instagram<b>@_cesaralarcon75</b></span><em>Seguir</em></a>
     </div>
     <div class="gracias" id="cerrado" hidden>
       <h2 tabindex="-1">Las inscripciones están cerradas</h2>
-      <p>Ya se completaron los 100 kits. Si inscribió a sus hijos, la entrega es el sábado 6 de febrero de 2027. <span data-lugar>La primicia del lugar y la hora saldrá una semana antes en el Instagram de César, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, y también la pondremos en esta misma página.</span> Sígalo para no perderse las demás actividades que vamos a desarrollar.</p>
+      <p>Ya se completaron los 100 kits. Si inscribió a sus hijos, la entrega es el sábado 6 de febrero de 2027. <span data-lugar>La primicia del lugar y la hora saldrá una semana antes en el Instagram de César. También los pondremos en esta misma página.</span></p>
+      <a class="ig" href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Siga a César en Instagram<b>@_cesaralarcon75</b></span><em>Seguir</em></a>
     </div>
     <div class="gracias" id="gracias" hidden>
       <h2 tabindex="-1">La inscripción quedó registrada</h2>
       <div class="radicado">Su número de inscripción<b id="radicado"></b>Tómele una foto a esta pantalla.</div>
       <p id="entrega"></p>
       <div class="llevar"><h3>Para recoger el kit</h3><ul><li>Debe ir usted, la persona que hizo esta inscripción.</li><li>Lleve su cédula original.</li><li>Lleve un recibo reciente de agua, luz, gas u otro servicio público de su vivienda. Puede estar a nombre de otra persona, pero la dirección debe quedar en Puente Aranda.</li><li>Tenga a la mano su número de inscripción.</li></ul><p>Solo miramos los documentos. No les tomamos foto ni los guardamos.</p></div>
-      <p><span data-lugar>La primicia del lugar y la hora saldrá una semana antes en el Instagram de César, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, y también la pondremos en esta misma página.</span> Sígalo para no perderse las demás actividades que vamos a desarrollar.</p>
+      <p><span data-lugar>La primicia del lugar y la hora saldrá una semana antes en el Instagram de César. También los pondremos en esta misma página.</span> Sígalo para no perderse las demás actividades que vamos a desarrollar.</p>
+      <a class="ig" href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Siga a César en Instagram<b>@_cesaralarcon75</b></span><em>Seguir</em></a>
       <p>Gracias por confiar en este trabajo por los niños del barrio. Un abrazo, <strong>César Alarcón Roa</strong>.</p>
       <a class="btn linea" id="compartir" target="_blank" rel="noopener">Contarle a otra familia de Puente Aranda</a>
       <div class="contacto" id="contacto">
@@ -364,7 +375,7 @@ const FALTA = {direccion:"la dirección de César", telefono:"el teléfono de C�
 // Sin los datos que exige la ley, la página no recoge información real
 const PRUEBA = /[?&]prueba\b/.test(location.search) || !CONFIG.URL_SCRIPT || Object.keys(FALTA).some(k=>!CONFIG[k]);
 
-if(CONFIG.lugar) document.querySelectorAll("[data-lugar]").forEach(e=>{ e.innerHTML="<strong>Lugar de entrega:</strong> "+esc(CONFIG.lugar)+' Instagram: <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>.'; });
+if(CONFIG.lugar) document.querySelectorAll("[data-lugar]").forEach(e=>{ e.innerHTML="<strong>Lugar de entrega:</strong> "+esc(CONFIG.lugar); });
 document.querySelectorAll("[data-c]").forEach(e=>{
   const k=e.dataset.c, v=CONFIG[k];
   if(v) e.textContent=v; else e.innerHTML=`<span class="falta">[Pendiente: ${FALTA[k]||k}]</span>`;
