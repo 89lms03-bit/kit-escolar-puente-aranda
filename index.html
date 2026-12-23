@@ -117,6 +117,8 @@ input:focus,select:focus{border-color:var(--morado)}
 .gracias>p{background:var(--hoja)}
 .radicado{border:3px dashed var(--ok);border-radius:10px;padding:16px;background:#fff;text-align:center}
 .radicado b{display:block;font-size:34px;letter-spacing:.04em}
+.cerca{font-size:19px}
+#txt-contacto{font-size:16px;color:var(--suave)}
 .contacto{background:#fff;border-top:2px solid var(--tinta);padding-top:18px;display:grid;gap:12px}
 
 /* Documentos */
@@ -234,7 +236,8 @@ footer a{color:var(--tinta);padding:6px 0}
       <p>Gracias por confiar en este trabajo por los niños del barrio. Un abrazo, <strong>César Alarcón Roa</strong>.</p>
       <a class="btn linea" id="compartir" target="_blank" rel="noopener">Contarle a otra familia de Puente Aranda</a>
       <div class="contacto" id="contacto">
-        <h3>¿Quiere saber qué más hace César en la localidad?</h3>
+        <h3>¿Le contamos qué más viene para el barrio?</h3>
+        <p class="cerca">César quiere seguir en contacto con usted. Lea el permiso y decida con tranquilidad.</p>
         <p id="txt-contacto"></p>
         <div class="sino"><button class="btn linea" type="button" id="c-si">Sí, autorizo</button><button class="btn linea" type="button" id="c-no">No, gracias</button></div>
         <p class="error" id="e-contacto" role="alert"></p>
@@ -271,6 +274,7 @@ footer a{color:var(--tinta);padding:6px 0}
 <tr><td>Del adulto: nombres, apellidos, relación con el niño, celular y barrio</td><td>Inscribir a los niños, confirmar que viven en la localidad, avisar sobre la entrega, verificar quién recoge el kit y evitar inscripciones repetidas</td><td>Sí, para recibir el kit</td></tr>
 <tr><td>Del adulto: cédula y recibo de servicio público, que solo se muestran en la entrega</td><td>Confirmar que recoge el kit quien hizo la inscripción y que vive en la localidad. No se copian ni se guardan</td><td>Sí, para recibir el kit</td></tr>
 <tr><td>De los niños: nombres, apellidos y edad</td><td>Confirmar el parentesco, evitar inscripciones repetidas, preparar el kit y entregarlo</td><td>Sí, para recibir el kit</td></tr>
+<tr><td>El enlace por el que llegó a la página: Instagram, WhatsApp, código QR u otra familia</td><td>Contar qué medio de difusión funciona mejor</td><td>Se registra solo, sin rastrear su navegación</td></tr>
 <tr><td>De los niños: género</td><td>Estadística general, sin nombres, sobre los niños atendidos</td><td>No</td></tr>
 <tr><td>Del adulto: nombre, celular y barrio</td><td>Enviar información sobre las actividades comunitarias y el proyecto político de César Alarcón Roa, incluida su aspiración a edil</td><td>No. Se pregunta aparte, después de terminar la inscripción</td></tr>
 </table></div>
@@ -485,6 +489,8 @@ function cerrar(){ $("form").hidden=true; $("pasos").hidden=true; $("cerrado").h
 const ANTES=!PRUEBA && Date.now()<Date.parse(CONFIG.abre);
 if(ANTES){ $("form").hidden=true; $("pasos").hidden=true; $("pronto").hidden=false; }
 if(!PRUEBA && !ANTES) fetch(CONFIG.URL_SCRIPT).then(r=>r.json()).then(j=>{ if(j.ok&&!j.abierto) cerrar(); }).catch(()=>{});
+// Por cuál enlace llegó: ?c=instagram, ?c=whatsapp, ?c=qr. Solo sirve para contar
+const canal=new URLSearchParams(location.search).get("c")||"";
 const ficha=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 async function mandar(d){
   if(PRUEBA){ await new Promise(r=>setTimeout(r,500)); return {ok:true,radicado:"KIT-PRUEBA"}; }
@@ -497,12 +503,12 @@ $("form").addEventListener("submit",async e=>{
   if(!validar(2)) return;
   const sens=resp("sensibles")==="si", b=$("enviar"); b.disabled=true; b.textContent="Inscribiendo…"; $("e-envio").textContent="";
   try{
-    const j=await mandar({accion:"inscribir",ficha,web:$("web").value,version:CONFIG.version,
+    const j=await mandar({accion:"inscribir",canal,ficha,web:$("web").value,version:CONFIG.version,
       adulto:{nombres:val("nombres"),apellidos:val("apellidos"),parentesco:val("parentesco"),telefono:celular(),barrio:val("barrio")==="otro"?val("otro"):val("barrio"),barrioEnLista:val("barrio")!=="otro"},
       ninos:[...document.querySelectorAll(".marquilla")].map(m=>{const k=m.dataset.k;return{nombres:val("n"+k),apellidos:val("a"+k),edad:+val("ed"+k),genero:sens?val("g"+k):""}}),
       permisos:Object.fromEntries(PERMISOS.map(p=>[p.id,resp(p.id)]))});
     $("radicado").textContent=j.radicado; $("entrega").textContent=(j.repetidos?.length?`${j.repetidos.join(" y ")} ya tenía inscripción, así que no se repitió. `:"")+CONFIG.entrega;
-    $("compartir").href="https://wa.me/?text="+encodeURIComponent("César Alarcón apoya a los niños de Puente Aranda en su regreso a clases. Si usted vive en la localidad, inscriba a sus hijos para el kit escolar, es gratis. Es solo para familias de Puente Aranda: para recogerlo hay que llevar la cédula y un recibo de servicio público de la vivienda. "+location.origin+location.pathname);
+    $("compartir").href="https://wa.me/?text="+encodeURIComponent("César Alarcón apoya a los niños de Puente Aranda en su regreso a clases. Si usted vive en la localidad, inscriba a sus hijos para el kit escolar, es gratis. Es solo para familias de Puente Aranda: para recogerlo hay que llevar la cédula y un recibo de servicio público de la vivienda. "+location.origin+location.pathname+"?c=familia");
     $("form").hidden=true; $("pasos").hidden=true; $("gracias").hidden=false;
     document.querySelector(".hoja").scrollIntoView(); document.querySelector("#gracias h2").focus({preventScroll:true});
   }catch(x){ if(x.motivo==="cerrado") cerrar(); $("e-envio").textContent=MOTIVOS[x.motivo]||"No se pudo enviar. Revise su conexión y toque Inscribir otra vez: sus respuestas siguen aquí."; }
