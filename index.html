@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit escolar Puente Aranda | César Alarcón Roa</title>
+<meta name="description" content="Inscriba a sus hijos para el kit escolar. César Alarcón apoya a los niños de Puente Aranda en su regreso a clases.">
+<meta property="og:title" content="Kit escolar para los niños de Puente Aranda">
+<meta property="og:description" content="César Alarcón apoya a los niños en su regreso a clases. Inscríbalos aquí, es gratis.">
+<meta name="theme-color" content="#4A1A8C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fondo:#4A1A8C;--tinta:#17101F;--morado:#6425B8;--lila:#D9C6F5;--rojo:#B3152E;--cuadro:#ECE4F8;--hoja:#fff;--suave:#5A4E6B;--ok:#137A4B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.5 Rubik,system-ui,sans-serif}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:800;text-wrap:balance}
+p{margin:0}
+a{color:var(--morado)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--morado);outline-offset:3px}
+[hidden]{display:none!important}
+.mano{font-family:"Gochi Hand",cursive;font-weight:400}
+
+.aviso-prueba{background:var(--tinta);color:#fff;padding:10px 18px;font-size:15px;text-align:center}
+
+/* Portada */
+.pagina{max-width:1140px;margin:0 auto;display:grid;gap:22px;padding:22px 0 0}
+.portada{color:#fff;padding:0 20px;display:flex;flex-direction:column;gap:16px}
+.firma{display:flex;flex-direction:column;line-height:1.2}
+.firma b{font-size:21px;font-weight:800}
+.firma span{font-size:16px}
+.portada :focus-visible,footer :focus-visible{outline-color:#fff}
+.portada h1{font-size:clamp(34px,9.4vw,58px);letter-spacing:-.02em}
+.portada a{color:#fff;font-weight:700}
+.portada .bajada{font-size:19px;max-width:32em}
+.cuaderno{width:min(100%,400px);display:block;height:auto;margin:0 auto}
+
+/* Hoja cuadriculada */
+.hoja{background-color:var(--hoja);background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);background-size:24px 24px;border-left:0;padding:26px 20px 40px;position:relative}
+.pasos{display:flex;gap:6px;list-style:none;margin:0 0 22px;padding:0;font-size:15px}
+.pasos li{flex:1;border-top:6px solid #D9C6F5;padding-top:6px;color:var(--suave);background:var(--hoja)}
+.pasos li.hecho{border-color:var(--morado)}
+.pasos li[aria-current]{border-color:var(--tinta);color:var(--tinta);font-weight:700}
+.paso h2,.gracias h2{font-size:28px;margin-bottom:6px;background:var(--hoja)}
+.paso .intro{margin-bottom:20px;background:var(--hoja)}
+.campos{display:grid;gap:16px}
+.campo label,.campo legend,.et{display:block;font-weight:500;margin-bottom:5px;padding:0;background:var(--hoja);width:fit-content}
+.campo .ayuda{font-size:15px;color:var(--suave);margin:-3px 0 6px;background:var(--hoja)}
+input[type=text],input[type=tel],input[type=number],select{width:100%;min-height:52px;background:#fff;border:2px solid #9A86B8;border-radius:6px;padding:10px 12px;font-size:17px}
+input:focus,select:focus{border-color:var(--morado)}
+[aria-invalid=true]{border-color:var(--rojo)!important}
+.error{color:var(--rojo);font-size:15px;font-weight:500;margin-top:5px;background:var(--hoja)}
+.error:empty{display:none}
+.trampa{position:absolute;left:-9999px}
+
+/* Marquilla: cada niño es una etiqueta de cuaderno */
+.marquilla{background:#fff;border:3px solid var(--morado);border-radius:14px;padding:5px;margin-bottom:18px}
+.marquilla>div{border:1.5px solid var(--tinta);border-radius:9px;padding:14px}
+.marquilla header{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2px solid var(--cuadro);margin-bottom:14px}
+.marquilla header h3{font-size:30px;line-height:1.25;overflow-wrap:anywhere}
+.quitar{background:none;border:0;color:var(--rojo);text-decoration:underline;padding:12px 4px;font-size:15px;flex:none}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.btn{background:var(--morado);color:#fff;border:0;border-radius:8px;min-height:56px;padding:14px 24px;font-weight:700;font-size:18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:hover{background:#4A1A8C}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.linea{background:#fff;color:var(--morado);border:2px solid var(--morado)}
+.btn.linea:hover{background:#F4EEFC}
+.btn.ancho{width:100%}
+.nav{display:flex;gap:10px;margin-top:24px}
+.nav .btn:last-child{flex:1}
+
+/* Autorizaciones */
+.aut{border:0;margin:0;padding:16px 0;border-top:2px solid var(--tinta);background:var(--hoja)}
+.aut legend{float:left;width:100%;font-weight:700;font-size:19px;padding:0;margin-bottom:4px;line-height:1.25}
+.aut legend+*{clear:both}
+.aut .tipo{font-size:15px;font-weight:500;margin-bottom:6px}
+.aut .tipo.req{color:var(--rojo)}.aut .tipo.lib{color:var(--ok)}
+.aut p{font-size:16px}
+.sino{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sino label{position:relative;cursor:pointer}
+.sino input{position:absolute;opacity:0;inset:0}
+.sino span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;border:2px solid #9A86B8;border-radius:6px;padding:8px;background:#fff;font-weight:500;line-height:1.2}
+.sino input:checked+span{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.sino input:focus-visible+span{outline:3px solid var(--morado);outline-offset:3px}
+
+/* Gracias */
+.gracias{display:grid;gap:18px}
+.gracias>p{background:var(--hoja)}
+.radicado{border:3px dashed var(--ok);border-radius:10px;padding:16px;background:#fff;text-align:center}
+.radicado b{display:block;font-size:34px;letter-spacing:.04em}
+.contacto{background:#fff;border-top:2px solid var(--tinta);padding-top:18px;display:grid;gap:12px}
+
+/* Documentos */
+.doc{background:#fff;max-width:820px;margin:0 auto;padding:28px 20px 60px}
+.doc h1{font-size:34px;margin:18px 0 8px}
+.doc h2{font-size:22px;margin:32px 0 8px}
+.doc p,.doc ul,.doc table{margin:0 0 12px}
+.doc ul{padding-left:22px}
+.doc li{margin-bottom:6px}
+.tabla{overflow-x:auto}
+.doc table{border-collapse:collapse;width:100%;font-size:16px}
+.doc th,.doc td{border:1px solid #C3B0DF;padding:9px 10px;text-align:left;vertical-align:top}
+.doc th{background:#F4EEFC}
+.falta{background:#FFE08A;padding:0 4px}
+
+footer{padding:22px 20px 34px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 20px;max-width:1140px;margin:0 auto}
+footer a{color:#fff;padding:6px 0}
+
+@media(min-width:900px){
+ .pagina{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;padding:44px 32px 0;align-items:start}
+ .portada{padding:0;position:sticky;top:32px}
+ .cuaderno{margin:0;width:min(100%,360px)}
+ .hoja{padding:38px 40px 48px 64px}
+ .hoja::before{content:"";position:absolute;top:0;bottom:0;left:38px;width:2px;background:var(--morado)}
+ .doc{padding:44px 60px 80px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.aviso-prueba,footer,.volver{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="aviso-prueba" id="prueba" role="status" hidden></div>
+
+<main id="vista-form" class="pagina">
+  <section class="portada">
+    <div class="firma"><b>César Alarcón Roa</b><span>Trabaja por la comunidad de Puente Aranda</span></div>
+    <h1>Inscriba a sus hijos para el kit escolar</h1>
+    <p class="bajada">César Alarcón apoya a los niños de Puente Aranda en su regreso a clases. La inscripción es gratis y toma unos tres minutos.</p>
+    <p>Hay 100 kits, por orden de inscripción, máximo dos por familia. Se entregan el sábado 6 de febrero de 2027.</p>
+    <p><span data-lugar>La primicia del lugar y la hora saldrá una semana antes en Instagram, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, y también la pondremos en esta misma página.</span> Siga a César para no perderse las demás actividades que vamos a desarrollar.</p>
+    <svg class="cuaderno" viewBox="0 0 400 270" role="img" aria-label="Cuaderno con una marquilla que lleva el nombre del niño">
+      <g transform="rotate(-4 200 140)">
+        <rect x="62" y="30" width="290" height="212" rx="10" fill="#2E0F5C"/>
+        <rect x="54" y="22" width="290" height="212" rx="10" fill="#17101F"/>
+        <rect x="54" y="22" width="34" height="212" rx="10" fill="#8B4BE0"/>
+        <g fill="#17101F"><circle cx="71" cy="46" r="6"/><circle cx="71" cy="74" r="6"/><circle cx="71" cy="102" r="6"/><circle cx="71" cy="130" r="6"/><circle cx="71" cy="158" r="6"/><circle cx="71" cy="186" r="6"/><circle cx="71" cy="214" r="6"/></g>
+        <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M71 46H44M71 74H44M71 102H44M71 130H44M71 158H44M71 186H44M71 214H44"/></g>
+        <rect x="112" y="60" width="210" height="116" rx="12" fill="#fff"/>
+        <rect x="118" y="66" width="198" height="104" rx="8" fill="none" stroke="#6425B8" stroke-width="2"/>
+        <g font-family="Rubik,sans-serif" font-size="13" fill="#5A4E6B"><text x="130" y="88">Nombre</text><text x="130" y="136">Localidad</text></g>
+        <path d="M130 116H304M130 160H304" stroke="#C3B0DF" stroke-width="1.5"/>
+        <g font-family="'Gochi Hand',cursive" fill="#17101F" font-size="26"><text id="mq-nombre" x="132" y="111">Su hijo aquí</text><text x="132" y="155" font-size="22">Puente Aranda</text></g>
+      </g>
+      <g transform="translate(236 214) rotate(-14)">
+        <rect x="0" y="0" width="112" height="20" fill="#FFC72C"/><rect x="0" y="7" width="112" height="6" fill="#FFDD78"/>
+        <path d="M0 0L-26 10L0 20Z" fill="#F6DDB4"/><path d="M-17 6.5L-26 10L-17 13.5Z" fill="#17101F"/>
+        <rect x="112" y="0" width="10" height="20" fill="#C9D2E8"/><rect x="122" y="0" width="16" height="20" rx="5" fill="#F29CAA"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="hoja" aria-label="Formulario de inscripción">
+    <ol class="pasos" id="pasos"><li>Usted</li><li>Los niños</li><li>Permisos</li></ol>
+    <form id="form" novalidate>
+      <div class="paso" data-paso="0">
+        <h2 tabindex="-1">Datos de la mamá, el papá o el acudiente</h2>
+        <p class="intro">Debe llenarlo quien tenga la representación legal de los niños.</p>
+        <div class="campos">
+          <div class="campo"><label for="nombres">Nombres</label><input type="text" id="nombres" autocomplete="given-name" maxlength="60"><p class="error" id="e-nombres"></p></div>
+          <div class="campo"><label for="apellidos">Apellidos</label><input type="text" id="apellidos" autocomplete="family-name" maxlength="60"><p class="error" id="e-apellidos"></p></div>
+          <div class="campo"><label for="parentesco">¿Qué es usted de los niños?</label><select id="parentesco"><option value="">Elija una opción</option><option>Mamá</option><option>Papá</option><option>Otro representante legal</option></select><p class="error" id="e-parentesco"></p></div>
+          <div class="campo"><label for="telefono">Celular</label><p class="ayuda">Con él confirmamos quién recoge el kit y le avisamos si hay algún cambio.</p><input type="tel" id="telefono" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="300 123 4567"><p class="error" id="e-telefono"></p></div>
+          <div class="campo"><label for="barrio">Barrio de Puente Aranda</label><select id="barrio"><option value="">Elija su barrio</option></select><p class="error" id="e-barrio"></p></div>
+          <div class="campo" id="c-otro" hidden><label for="otro">¿Cómo se llama su barrio?</label><p class="ayuda">Debe quedar en la localidad de Puente Aranda.</p><input type="text" id="otro" maxlength="60"><p class="error" id="e-otro"></p></div>
+        </div>
+        <label class="trampa" aria-hidden="true">Deje vacío <input type="text" id="web" tabindex="-1" autocomplete="off"></label>
+        <div class="nav"><button class="btn" type="button" data-ir="1">Seguir con los niños</button></div>
+      </div>
+
+      <div class="paso" data-paso="1" hidden>
+        <h2 tabindex="-1">Datos de los niños</h2>
+        <p class="intro">Puede inscribir máximo dos hijos, de 3 a 17 años. Deben compartir al menos un apellido con usted.</p>
+        <div id="ninos"></div>
+        <button class="btn linea ancho" type="button" id="agregar">Agregar un segundo hijo</button>
+        <div class="nav"><button class="btn linea" type="button" data-ir="0">Volver</button><button class="btn" type="button" data-ir="2">Seguir con los permisos</button></div>
+      </div>
+
+      <div class="paso" data-paso="2" hidden>
+        <h2 tabindex="-1">Permisos para usar los datos</h2>
+        <p class="intro">El responsable de los datos es <span data-c="responsable"></span>, quien aspira a ser edil de la localidad. El kit no depende de su voto y estos datos no se usan con fines políticos. Lea cada permiso y responda. Puede consultar la <a href="#politica" target="_blank">política de tratamiento de datos</a> y el <a href="#aviso" target="_blank">aviso de privacidad</a>.</p>
+        <div id="permisos"></div>
+        <p class="error" id="e-envio" role="alert"></p>
+        <div class="nav"><button class="btn linea" type="button" data-ir="1">Volver</button><button class="btn" type="submit" id="enviar">Inscribir</button></div>
+      </div>
+    </form>
+
+    <div class="gracias" id="pronto" hidden>
+      <h2>Las inscripciones abren el sábado 9 de enero</h2>
+      <p>Guarde este enlace y vuelva ese día. Tenga a la mano los nombres, los apellidos y la edad de sus hijos, máximo dos por familia.</p>
+      <p>Mientras tanto, siga a César en Instagram, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, para enterarse de primero.</p>
+    </div>
+    <div class="gracias" id="cerrado" hidden>
+      <h2 tabindex="-1">Las inscripciones están cerradas</h2>
+      <p>Ya se completaron los 100 kits. Si inscribió a sus hijos, la entrega es el sábado 6 de febrero de 2027. <span data-lugar>La primicia del lugar y la hora saldrá una semana antes en el Instagram de César, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, y también la pondremos en esta misma página.</span> Sígalo para no perderse las demás actividades que vamos a desarrollar.</p>
+    </div>
+    <div class="gracias" id="gracias" hidden>
+      <h2 tabindex="-1">La inscripción quedó registrada</h2>
+      <div class="radicado">Su número de inscripción<b id="radicado"></b>Tómele una foto a esta pantalla.</div>
+      <p id="entrega"></p>
+      <p><span data-lugar>La primicia del lugar y la hora saldrá una semana antes en el Instagram de César, <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>, y también la pondremos en esta misma página.</span> Sígalo para no perderse las demás actividades que vamos a desarrollar.</p>
+      <p>Gracias por confiar en este trabajo por los niños del barrio. Un abrazo, <strong>César Alarcón Roa</strong>.</p>
+      <a class="btn linea" id="compartir" target="_blank" rel="noopener">Contarle a otra familia por WhatsApp</a>
+      <div class="contacto" id="contacto">
+        <h3>¿Quiere saber qué más hace César en la localidad?</h3>
+        <p id="txt-contacto"></p>
+        <div class="sino"><button class="btn linea" type="button" id="c-si">Sí, autorizo</button><button class="btn linea" type="button" id="c-no">No, gracias</button></div>
+        <p class="error" id="e-contacto" role="alert"></p>
+      </div>
+      <p id="contacto-ok" role="status" tabindex="-1" hidden></p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= POLÍTICA ================= -->
+<article class="doc" id="vista-politica" hidden>
+<a class="volver" href="#">Volver a la inscripción</a>
+<h1>Política de tratamiento de datos personales</h1>
+<p>Jornada de kits escolares de Puente Aranda. Versión <span data-c="version"></span>, vigente desde el <span data-c="vigencia"></span>.</p>
+
+<h2>1. Quién responde por los datos</h2>
+<div class="tabla"><table>
+<tr><th>Responsable</th><td><span data-c="responsable"></span>, persona natural</td></tr>
+<tr><th>Domicilio</th><td><span data-c="domicilio"></span></td></tr>
+<tr><th>Dirección para notificaciones</th><td><span data-c="direccion"></span></td></tr>
+<tr><th>Teléfono</th><td><span data-c="telefono"></span></td></tr>
+<tr><th>Correo para datos personales</th><td><span data-c="correo"></span></td></tr>
+<tr><th>Quién atiende las solicitudes</th><td><span data-c="encargado"></span></td></tr>
+</table></div>
+<p>El responsable aspira a ser elegido edil de la Junta Administradora Local de Puente Aranda en las elecciones del 31 de octubre de 2027. Lo informamos para que usted decida con conocimiento.</p>
+
+<h2>2. Qué normas seguimos</h2>
+<p>Artículo 15 de la Constitución, Ley 1581 de 2012, Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y Circular Externa 002 de 2026 de la Superintendencia de Industria y Comercio (SIC).</p>
+
+<h2>3. Qué datos pedimos y para qué</h2>
+<div class="tabla"><table>
+<tr><th>Datos</th><th>Finalidad</th><th>¿Es obligatorio?</th></tr>
+<tr><td>Del adulto: nombres, apellidos, relación con el niño, celular y barrio</td><td>Inscribir a los niños, confirmar que viven en la localidad, avisar sobre la entrega, verificar quién recoge el kit y evitar inscripciones repetidas</td><td>Sí, para recibir el kit</td></tr>
+<tr><td>De los niños: nombres, apellidos y edad</td><td>Confirmar el parentesco, evitar inscripciones repetidas, preparar el kit y entregarlo</td><td>Sí, para recibir el kit</td></tr>
+<tr><td>De los niños: género</td><td>Estadística general, sin nombres, sobre los niños atendidos</td><td>No</td></tr>
+<tr><td>Del adulto: nombre, celular y barrio</td><td>Enviar información sobre las actividades comunitarias y el proyecto político de César Alarcón Roa, incluida su aspiración a edil</td><td>No. Se pregunta aparte, después de terminar la inscripción</td></tr>
+</table></div>
+
+<h2>4. Lo que no hacemos</h2>
+<ul>
+<li>No condicionamos el kit a votar, apoyar a alguien, asistir a reuniones ni recibir mensajes.</li>
+<li>No pedimos la cédula.</li>
+<li>No usamos los datos de los niños con fines políticos o electorales.</li>
+<li>No consultamos puestos de votación ni armamos perfiles de opinión política.</li>
+<li>No vendemos ni alquilamos datos.</li>
+<li>No agregamos a nadie a grupos de WhatsApp.</li>
+</ul>
+
+<h2>5. Datos de niños, niñas y adolescentes</h2>
+<p>Solo los entrega y autoriza su representante legal, después de escuchar la opinión del niño según su edad y madurez. Los usamos únicamente para el kit, respetando su interés superior y sus derechos fundamentales. No publicamos sus nombres ni sus fotos. Si en la entrega se toman fotos donde se reconozca a un niño, se pedirá antes un permiso escrito aparte, y negarlo no afecta el kit.</p>
+
+<h2>6. Datos sensibles</h2>
+<p>Son los que afectan la intimidad o pueden llevar a discriminación, como la salud, la vida sexual o la orientación política. Nadie está obligado a entregarlos. Tratamos con ese cuidado dos respuestas:</p>
+<ul>
+<li>El género de los niños. Si usted no lo autoriza, no lo guardamos.</li>
+<li>La decisión de recibir información política, porque podría revelar una orientación. Se guarda solo si usted acepta y en una lista separada de la del kit.</li>
+</ul>
+
+<h2>7. Con quién se comparten</h2>
+<p><strong>Encargados (transmisión).</strong> Trabajan por cuenta del responsable y siguiendo esta política. Las respuestas se guardan en Google (Hojas de cálculo y Apps Script), cuyos servidores pueden estar fuera de Colombia. La página está alojada en GitHub, que no recibe las respuestas del formulario. También acceden las personas del equipo que organizan la entrega, con acuerdo de confidencialidad firmado.</p>
+<p><strong>Terceros (transferencia).</strong> Solo si usted lo autoriza, compartimos su nombre, celular y barrio con las personas u organizaciones que donen o entreguen los kits, para coordinar la entrega. Nunca compartimos datos de los niños, y nunca entregamos datos a partidos, movimientos ni otras campañas.</p>
+<p>Terceros a la fecha: <span data-c="aliados"></span></p>
+
+<h2>8. Sus derechos</h2>
+<ul>
+<li>Conocer, actualizar y corregir los datos.</li>
+<li>Pedir prueba de la autorización que dio.</li>
+<li>Saber qué uso se les ha dado.</li>
+<li>Retirar la autorización o pedir que los borremos.</li>
+<li>Consultarlos gratis.</li>
+<li>Presentar una queja ante la SIC (www.sic.gov.co), después de haber hecho el reclamo ante nosotros.</li>
+</ul>
+
+<h2>9. Cómo ejercerlos</h2>
+<p>Escriba a <span data-c="correo"></span> con su nombre, su número de inscripción si lo tiene y lo que necesita. No hace falta enviar la cédula. Para dejar de recibir mensajes basta con responder SALIR.</p>
+<ul>
+<li><strong>Consultas:</strong> respondemos en máximo 10 días hábiles. Si no alcanzamos, le avisamos el motivo y respondemos en los 5 días hábiles siguientes.</li>
+<li><strong>Reclamos</strong> (corregir, borrar, retirar la autorización): respondemos en máximo 15 días hábiles, que se pueden extender 8 más con aviso previo. Si falta información, se la pedimos en los 5 días siguientes. Si pasan dos meses sin respuesta suya, entendemos que desistió.</li>
+</ul>
+
+<h2>10. Cuánto tiempo los guardamos</h2>
+<ul>
+<li>Datos del kit (adultos y niños): hasta terminar la entrega y resolver reclamos, y como máximo hasta el <span data-c="borradoKit"></span>.</li>
+<li>Lista de quienes aceptaron recibir información: hasta que pidan salir, y como máximo hasta el <span data-c="borradoContacto"></span>.</li>
+<li>Prueba de las autorizaciones, sin datos de los niños: hasta el <span data-c="borradoContacto"></span>.</li>
+</ul>
+
+<h2>11. Cómo los protegemos</h2>
+<p>La información viaja cifrada y se guarda en una hoja privada, con verificación en dos pasos y acceso solo para las personas necesarias. No se envían listados por WhatsApp ni se guardan copias en equipos personales. Si ocurre un incidente de seguridad, se informa a la SIC y a las personas afectadas.</p>
+
+<h2>12. Cambios y vigencia</h2>
+<p>Los cambios se publican en esta página. Si cambia la finalidad o el responsable, pediremos una autorización nueva antes de usar los datos. Esta política rige desde el <span data-c="vigencia"></span> y las bases de datos se conservan por los plazos del punto 10.</p>
+</article>
+
+<!-- ================= AVISO ================= -->
+<article class="doc" id="vista-aviso" hidden>
+<a class="volver" href="#">Volver a la inscripción</a>
+<h1>Aviso de privacidad</h1>
+<p><strong><span data-c="responsable"></span></strong>, con domicilio en <span data-c="domicilio"></span>, teléfono <span data-c="telefono"></span> y correo <span data-c="correo"></span>, es el responsable de los datos que usted entrega en la inscripción al kit escolar.</p>
+<p><strong>Para qué se usan.</strong> Para inscribir a los niños, verificar quién recoge el kit y avisarle sobre la entrega. Solo si usted acepta, en una pregunta aparte, también para enviarle información sobre las actividades comunitarias y el proyecto político de César Alarcón Roa, quien aspira a ser edil de Puente Aranda. Los datos de los niños nunca se usan con fines políticos.</p>
+<p><strong>Datos sensibles y de niños.</strong> Responder las preguntas sobre datos sensibles, como el género de los niños o su interés político, es voluntario y no afecta el kit. Los datos de los niños los autoriza su representante legal.</p>
+<p><strong>Sus derechos.</strong> Puede conocer, actualizar, corregir y borrar los datos, pedir prueba de la autorización, saber cómo se han usado, retirar su permiso y quejarse ante la Superintendencia de Industria y Comercio.</p>
+<p><strong>Política completa.</strong> Está en <a href="#politica">esta misma página</a>, o puede pedirla al correo indicado.</p>
+<p>Versión <span data-c="version"></span>, vigente desde el <span data-c="vigencia"></span>.</p>
+</article>
+
+<footer><a href="#politica">Política de tratamiento de datos</a><a href="#aviso">Aviso de privacidad</a></footer>
+
+<script>
+// =====================================================================
+// CONFIGURACIÓN: lo único que hay que editar
+// =====================================================================
+const CONFIG = {
+  URL_SCRIPT: "https://script.google.com/macros/s/AKfycbxn5bb6jn8cY0xcA04XuxL5mXRMwOzXQh4xFniGC4_0NukqJvLcFtnRT7bjcAzIYN1Q/exec",
+  abre: "2027-01-09T00:00:00-05:00", // antes de esta fecha no se puede inscribir. Para ver la página sin guardar datos, agregue ?prueba al enlace
+  responsable: "César Alarcón Roa",
+  domicilio: "Bogotá D.C., Colombia",
+  direccion: "Correo electrónico: alarconcesar2027@gmail.com", // Agregue la dirección física de una oficina apenas la tenga: la norma la pide
+  telefono: "310 856 2672",
+  correo: "alarconcesar2027@gmail.com",
+  encargado: "Equipo de protección de datos de César Alarcón Roa",
+  aliados: "ninguno.",          // Ej: "Papelería X (NIT ...)". Debe estar aquí ANTES de compartirle datos
+  entrega: "La entrega será el sábado 6 de febrero de 2027.",
+  lugar: "",                    // Una semana antes de la entrega. Ej: "Salón comunal de Galán, Calle 1 # 2-3, de 9 a. m. a 12 m."
+  version: "1.0",
+  vigencia: "9 de enero de 2027",
+  borradoKit: "30 de junio de 2027",
+  borradoContacto: "31 de diciembre de 2027"
+};
+const BARRIOS = ["Alcalá","Alquería","Autopista Muzú","Barcelona","Bochica","Bosque de los Comuneros","Bosques del Sur","Brisas del Galán","Camelia","Ciudad Montes","Colón","Colonia Oriental","Comuneros","Corkidi","Cundinamarca","El Ejido","El Jazmín","El Remanso","El Sol","El Tejar","Galán","Gorgonzola","Jorge Gaitán Cortés","La Asunción","La Coruña","La Francia","La Guaca","La Igualdad","La Pradera","La Trinidad","Los Sauces","Milenta","Muzú","Nueva Primavera","Ospina Pérez","Pensilvania","Ponderosa","Primavera","Primavera Norte","Primavera Occidental","Puente Aranda","Salazar Gómez","San Eusebio","San Francisco Occidental","San Gabriel","San Rafael","San Rafael Industrial","Santa Isabel Occidental","Santa Matilde","Santa Rita","Sorrento","Tibaná","Torremolinos","Trinidad Galán","Veraguas","Villa Inés","Villa Sonia","Zona Industrial"];
+// Si cambia un texto, suba CONFIG.version: la versión queda guardada como prueba.
+const PERMISOS = [
+  {id:"datos", req:true, t:"Tratamiento de datos personales",
+   x:"Autorizo de manera previa, expresa e informada a César Alarcón Roa para usar mis datos con el fin de inscribir a los niños, verificar quién recoge el kit y avisarme sobre la entrega. Sé que se guardan en servicios de Google, que pueden estar fuera de Colombia, y que puedo conocerlos, corregirlos, borrarlos o retirar este permiso."},
+  {id:"menores", req:true, t:"Datos de niños, niñas y adolescentes",
+   x:"Declaro que soy su representante legal, que escuché su opinión según su edad, y autorizo usar sus nombres, apellidos y edad únicamente para evitar inscripciones repetidas, preparar y entregar el kit escolar."},
+  {id:"sensibles", req:false, t:"Datos sensibles",
+   x:"Autorizo guardar el género de los niños para hacer estadísticas sin nombres. No estoy obligado a autorizarlo. Si digo que no, ese dato no se guarda."},
+  {id:"terceros", req:false, t:"Transmisión o transferencia a terceros",
+   x:"Autorizo compartir mi nombre, celular y barrio con quienes donen o entreguen los kits, identificados en la política, solo para coordinar la entrega. No incluye los datos de los niños, y no se comparten con partidos ni otras campañas."}
+];
+const TXT_CONTACTO = "Autorizo a César Alarcón Roa para enviarme por WhatsApp, mensaje o llamada información sobre sus actividades comunitarias y su proyecto político, incluida su aspiración a edil de Puente Aranda. Se usarán solo mi nombre, celular y barrio. Esta respuesta puede revelar una orientación política, que es un dato sensible, así que no estoy obligado a responder. La inscripción al kit ya quedó hecha y no cambia si respondo que no.";
+
+// =====================================================================
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const FALTA = {direccion:"la dirección de César", telefono:"el teléfono de César", vigencia:"la fecha de vigencia"};
+// Sin los datos que exige la ley, la página no recoge información real
+const PRUEBA = /[?&]prueba\b/.test(location.search) || !CONFIG.URL_SCRIPT || Object.keys(FALTA).some(k=>!CONFIG[k]);
+
+if(CONFIG.lugar) document.querySelectorAll("[data-lugar]").forEach(e=>{ e.innerHTML="<strong>Lugar de entrega:</strong> "+esc(CONFIG.lugar)+' Instagram: <a href="https://www.instagram.com/_cesaralarcon75/" target="_blank" rel="noopener">@_cesaralarcon75</a>.'; });
+document.querySelectorAll("[data-c]").forEach(e=>{
+  const k=e.dataset.c, v=CONFIG[k];
+  if(v) e.textContent=v; else e.innerHTML=`<span class="falta">[Pendiente: ${FALTA[k]||k}]</span>`;
+});
+{ const f=Object.keys(FALTA).filter(k=>!CONFIG[k]).map(k=>FALTA[k]);
+  const m=[]; if(PRUEBA) m.push("Modo de prueba: nada de lo que escriba se guarda ni se envía.");
+  if(f.length) m.push("Falta configurar "+f.join(", ").replace(/, ([^,]*)$/," y $1")+".");
+  if(m.length){ $("prueba").textContent=m.join(" "); $("prueba").hidden=false; } }
+
+$("barrio").insertAdjacentHTML("beforeend",BARRIOS.map(b=>`<option>${esc(b)}</option>`).join("")+`<option value="otro">Mi barrio no aparece</option>`);
+$("permisos").innerHTML=PERMISOS.map(p=>`<fieldset class="aut" id="f-${p.id}"><legend>${p.t}</legend><p class="tipo ${p.req?"req":"lib"}">${p.req?"Necesario para entregar el kit":"Voluntario, no afecta el kit"}</p><p>${p.x}</p><div class="sino"><label><input type="radio" name="p-${p.id}" value="si"><span>Sí, autorizo</span></label><label><input type="radio" name="p-${p.id}" value="no"><span>No autorizo</span></label></div><p class="error" id="e-p-${p.id}"></p></fieldset>`).join("");
+$("txt-contacto").textContent=TXT_CONTACTO;
+
+// ---- niños ----
+let nid=0;
+function agregar(){
+  const k=++nid, d=document.createElement("div"); d.className="marquilla"; d.dataset.k=k;
+  d.innerHTML=`<div><header><h3 class="mano">Nombre del niño</h3><button type="button" class="quitar">Quitar</button></header><div class="campos">
+  <div class="campo"><label for="n${k}">Nombres</label><input type="text" id="n${k}" maxlength="60" autocomplete="off"><p class="error" id="e-n${k}"></p></div>
+  <div class="campo"><label for="a${k}">Apellidos</label><input type="text" id="a${k}" maxlength="60" autocomplete="off"><p class="error" id="e-a${k}"></p></div>
+  <div class="dos"><div class="campo"><label for="ed${k}">Edad</label><select id="ed${k}"><option value="">Elija</option>${Array.from({length:15},(_,i)=>`<option value="${i+3}">${i+3} años</option>`).join("")}</select><p class="error" id="e-ed${k}"></p></div>
+  <div class="campo"><label for="g${k}">Género</label><select id="g${k}"><option value="">Elija</option><option>Niña</option><option>Niño</option><option>Otro</option><option>Prefiero no responder</option></select><p class="error" id="e-g${k}"></p></div></div></div></div>`;
+  $("ninos").append(d); botones(); return d;
+}
+function botones(){
+  const m=[...document.querySelectorAll(".marquilla")];
+  m.forEach(x=>x.querySelector(".quitar").hidden=m.length===1);
+  $("agregar").hidden=m.length>=2; dibujar();
+}
+function dibujar(){
+  const corta=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
+  const n=val("n"+(document.querySelector(".marquilla")?.dataset.k));
+  $("mq-nombre").textContent=n?corta(n,17):"Su hijo aquí";
+}
+const val=id=>($(id)?.value||"").trim().replace(/\s+/g," ");
+$("ninos").addEventListener("input",e=>{ if(/^n\d/.test(e.target.id)){ e.target.closest(".marquilla").querySelector("h3").textContent=val(e.target.id)||"Nombre del niño"; dibujar(); }});
+$("ninos").addEventListener("click",e=>{ if(e.target.closest(".quitar")){ e.target.closest(".marquilla").remove(); botones(); $("agregar").focus(); }});
+$("agregar").onclick=()=>agregar().querySelector("input").focus();
+$("barrio").onchange=()=>{ $("c-otro").hidden=$("barrio").value!=="otro"; };
+agregar();
+
+// ---- validación ----
+let primero=null;
+function err(id,msg,campo){ const c=campo||$(id), e=$("e-"+id); e.textContent=msg||"";
+  if(c){ if(msg){ c.setAttribute("aria-invalid","true"); c.setAttribute("aria-describedby","e-"+id); primero=primero||c; } else { c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby"); } }
+  return !msg; }
+const clave=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+const partes=t=>clave(t).split(" ").filter(w=>w.length>1&&!["de","del","la","las","los","y"].includes(w));
+const comparten=(x,y)=>partes(x).some(w=>partes(y).includes(w));
+const NOM=/^[\p{L}\p{M}' .-]{2,60}$/u, digitos=id=>val(id).replace(/\D/g,"");
+const celular=()=>digitos("telefono").replace(/^57(?=3\d{9}$)/,"");
+function validar(p){
+  primero=null;
+  if(p===0){
+    err("nombres",NOM.test(val("nombres"))?"":"Escriba sus nombres.");
+    err("apellidos",NOM.test(val("apellidos"))?"":"Escriba sus apellidos.");
+    err("parentesco",val("parentesco")?"":"Elija una opción.");
+    err("telefono",/^3\d{9}$/.test(celular())?"":"Escriba un celular de 10 dígitos que empiece por 3.");
+    err("barrio",val("barrio")?"":"Elija su barrio.");
+    err("otro",val("barrio")!=="otro"||val("otro").length>2?"":"Escriba el nombre de su barrio.");
+  }
+  if(p===1){ const vistos=[]; document.querySelectorAll(".marquilla").forEach(m=>{ const k=m.dataset.k, c=clave(val("n"+k)+" "+val("a"+k));
+    err("n"+k,!NOM.test(val("n"+k))?"Escriba los nombres.":vistos.includes(c)?"Este niño ya está en la otra marquilla.":""); vistos.push(c);
+    err("a"+k,!NOM.test(val("a"+k))?"Escriba los apellidos.":(val("parentesco")!=="Otro representante legal"&&!comparten(val("a"+k),val("apellidos")))?`Debe compartir al menos un apellido con usted (${val("apellidos")}).`:"");
+    err("ed"+k,val("ed"+k)?"":"Elija la edad."); err("g"+k,val("g"+k)?"":"Elija una opción."); }); }
+  if(p===2) PERMISOS.forEach(q=>{ const r=resp(q.id), i=document.querySelector(`[name=p-${q.id}]`);
+    err("p-"+q.id, !r?"Responda sí o no.":(q.req&&r==="no"?"Sin este permiso no podemos guardar la inscripción. Si prefiere no darlo, puede cerrar la página: no se ha enviado ningún dato.":""), i); });
+  if(primero) primero.focus();
+  return !primero;
+}
+const resp=id=>document.querySelector(`[name=p-${id}]:checked`)?.value||"";
+
+// Al corregir un campo se quita su mensaje de error
+$("form").addEventListener("input",e=>{ const i=e.target, k=i.type==="radio"?i.name:i.id;
+  if($("e-"+k)?.textContent) err(k,"",i.type==="radio"?document.querySelector(`[name=${i.name}]`):i); });
+
+// ---- pasos ----
+let paso=0;
+function ir(n,foco=true){
+  paso=n; document.querySelectorAll(".paso").forEach(s=>s.hidden=+s.dataset.paso!==n);
+  [...$("pasos").children].forEach((l,i)=>{ l.classList.toggle("hecho",i<n); i===n?l.setAttribute("aria-current","step"):l.removeAttribute("aria-current"); });
+  if(foco){ document.querySelector(".hoja").scrollIntoView(); document.querySelector(`[data-paso="${n}"] h2`).focus({preventScroll:true}); }
+}
+document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{ const n=+b.dataset.ir; if(n<paso||validar(paso)) ir(n); });
+ir(0,false);
+
+// ---- envío ----
+const MOTIVOS={
+  repetido:"Estos niños ya están inscritos, así que no tiene que hacerlo de nuevo. El lugar de entrega saldrá una semana antes en Instagram, @_cesaralarcon75, y en esta misma página.",
+  maximo:"Con este celular ya se completaría más de dos niños, que es el máximo por familia. Quite uno o revise si ya estaba inscrito.",
+  apellido:"Los niños deben compartir al menos un apellido con usted. Vuelva y revise cómo escribió los apellidos.",
+  "queda-uno":"Solo queda un kit. Vuelva y deje un solo niño para inscribirlo.",
+  cerrado:"Ya se inscribieron los 100 kits. No se guardó ningún dato suyo."};
+function cerrar(){ $("form").hidden=true; $("pasos").hidden=true; $("cerrado").hidden=false; }
+const ANTES=!PRUEBA && Date.now()<Date.parse(CONFIG.abre);
+if(ANTES){ $("form").hidden=true; $("pasos").hidden=true; $("pronto").hidden=false; }
+if(!PRUEBA && !ANTES) fetch(CONFIG.URL_SCRIPT).then(r=>r.json()).then(j=>{ if(j.ok&&!j.abierto) cerrar(); }).catch(()=>{});
+const ficha=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+async function mandar(d){
+  if(PRUEBA){ await new Promise(r=>setTimeout(r,500)); return {ok:true,radicado:"KIT-PRUEBA"}; }
+  const r=await fetch(CONFIG.URL_SCRIPT,{method:"POST",body:JSON.stringify(d)}); // texto plano: evita el bloqueo CORS
+  const j=await r.json(); if(!j.ok) throw Object.assign(new Error(j.error||"error"),{motivo:j.motivo}); return j;
+}
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(paso<2){ if(validar(paso)) ir(paso+1); return; }
+  if(!validar(2)) return;
+  const sens=resp("sensibles")==="si", b=$("enviar"); b.disabled=true; b.textContent="Inscribiendo…"; $("e-envio").textContent="";
+  try{
+    const j=await mandar({accion:"inscribir",ficha,web:$("web").value,version:CONFIG.version,
+      adulto:{nombres:val("nombres"),apellidos:val("apellidos"),parentesco:val("parentesco"),telefono:celular(),barrio:val("barrio")==="otro"?val("otro"):val("barrio"),barrioEnLista:val("barrio")!=="otro"},
+      ninos:[...document.querySelectorAll(".marquilla")].map(m=>{const k=m.dataset.k;return{nombres:val("n"+k),apellidos:val("a"+k),edad:+val("ed"+k),genero:sens?val("g"+k):""}}),
+      permisos:Object.fromEntries(PERMISOS.map(p=>[p.id,resp(p.id)]))});
+    $("radicado").textContent=j.radicado; $("entrega").textContent=(j.repetidos?.length?`${j.repetidos.join(" y ")} ya tenía inscripción, así que no se repitió. `:"")+CONFIG.entrega;
+    $("compartir").href="https://wa.me/?text="+encodeURIComponent("César Alarcón apoya a los niños de Puente Aranda en su regreso a clases. Inscriba a sus hijos para el kit escolar, es gratis: "+location.href.split("#")[0]);
+    $("form").hidden=true; $("pasos").hidden=true; $("gracias").hidden=false;
+    document.querySelector(".hoja").scrollIntoView(); document.querySelector("#gracias h2").focus({preventScroll:true});
+  }catch(x){ if(x.motivo==="cerrado") cerrar(); $("e-envio").textContent=MOTIVOS[x.motivo]||"No se pudo enviar. Revise su conexión y toque Inscribir otra vez: sus respuestas siguen aquí."; }
+  b.disabled=false; b.textContent="Inscribir";
+});
+function finContacto(t){ $("contacto").hidden=true; $("contacto-ok").textContent=t; $("contacto-ok").hidden=false; $("contacto-ok").focus(); }
+$("c-no").onclick=()=>finContacto("Listo. Solo usaremos su celular para la entrega del kit.");
+$("c-si").onclick=async()=>{ $("c-si").disabled=true;
+  try{ await mandar({accion:"contacto",ficha,version:CONFIG.version}); finContacto("Listo. Puede salir cuando quiera respondiendo SALIR a cualquier mensaje."); }
+  catch(x){ $("e-contacto").textContent="No se pudo guardar su respuesta. Intente otra vez; su kit ya está inscrito."; }
+  $("c-si").disabled=false; };
+
+// ---- vistas: formulario, #politica, #aviso ----
+function vista(){ const h=location.hash.slice(1), v=["politica","aviso"].includes(h)?h:"form";
+  ["form","politica","aviso"].forEach(x=>$("vista-"+x).hidden=x!==v); if(v!=="form") scrollTo(0,0); }
+addEventListener("hashchange",vista); vista();
+</script>
+</body>
+</html>
